@@ -9,6 +9,13 @@ body {
     a:hover { opacity: 1; }
 }
 
+/* "← Home" on sub-pages (layout.ejs) and "← Back to …" on posts (post.ejs) */
+.back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    font-size: 14px;
+}
+
 footer {
     color: rgb(203, 203, 203);
     font-size: small;
