@@ -1,0 +1,55 @@
+/* Blog list (blog.ejs) */
+.post-list {
+    list-style: none;
+    padding: 0;
+    margin: 2rem auto;
+}
+
+.post-item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.post-date {
+    flex-shrink: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.5);
+    font-variant-numeric: tabular-nums;
+}
+
+.post-draft {
+    font-size: 12px;
+    padding: 0.1rem 0.5rem;
+    border: 1px solid rgba(255, 200, 80, 0.6);
+    border-radius: 999px;
+    color: rgb(255, 200, 80);
+}
+
+.post-empty {
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+}
+
+/* Single post (post.ejs) */
+.post-meta {
+    display: block;
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.post-content {
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.85);
+    a { text-decoration: underline; }
+    img { max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+    .post-item {
+        flex-direction: column;
+        gap: 0.2rem;
+    }
+}

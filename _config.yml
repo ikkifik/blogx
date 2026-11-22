@@ -14,7 +14,7 @@ timezone: 'Japan'
 # URL
 ## Set your site url here. For example, if you use GitHub Page, set url as 'https://username.github.io/project'
 url: https://zuhdifikri.my.id
-permalink: :title/ # :year/:month/:day/:title/
+permalink: :category/:title/ # source/_posts/x.md with "categories: blog" -> /blog/x/
 permalink_defaults: /
 pretty_urls:
   trailing_index: true # Set to false to remove trailing 'index.html' from permalinks
@@ -41,6 +41,7 @@ render_drafts: false
 post_asset_folder: false
 relative_link: true
 future: true
+default_category: uncategorized # posts without "categories:" land here and are not listed anywhere
 syntax_highlighter: highlight.js
 highlight:
   line_number: true

@@ -1,0 +1,27 @@
+<h1 class="page-h1"><%- titlecase(page.title) %></h1>
+
+<%- page.content %>
+
+<%
+// site.posts only holds published posts, unless drafts are shown
+// (`npm run server -- --draft`). The page's `category:` picks which
+// posts to list; without it, every post is listed.
+let posts = site.posts;
+if (page.category) {
+    posts = posts.filter(p => p.categories.map(c => c.name).includes(page.category));
+}
+posts = posts.sort('date', -1);
+%>
+<% if (posts.length) { %>
+<ul class="post-list">
+    <% posts.each(post => { %>
+    <li class="post-item">
+        <time class="post-date" datetime="<%= date_xml(post.date) %>"><%= date(post.date) %></time>
+        <a class="post-link" href="<%- url_for(post.path) %>"><%= post.title || post.slug %></a>
+        <% if (!post.published) { %><span class="post-draft">Draft</span><% } %>
+    </li>
+    <% }) %>
+</ul>
+<% } else { %>
+<p class="post-empty">Nothing here yet.</p>
+<% } %>

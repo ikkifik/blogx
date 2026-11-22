@@ -12,6 +12,9 @@
 <body>
     <!-- <%- partial('partial/navbar') %> -->
     <div class="container">
+        <% if (page.path !== 'index.html' && !is_post()) { %>
+        <a class="back-link" href="<%- url_for('/') %>">&larr; Home</a>
+        <% } %>
         <%- body %>
     </div>
     

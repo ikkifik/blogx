@@ -1,6 +1,5 @@
 ---
 title: Blog
-layout: page
+layout: blog
+category: blog
 ---
-
-

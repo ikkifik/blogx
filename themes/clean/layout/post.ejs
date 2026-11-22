@@ -1,0 +1,15 @@
+<% const category = page.categories && page.categories.length ? page.categories.last() : null; %>
+<article class="post">
+    <% if (category) { %>
+    <a class="back-link" href="<%- url_for('/' + category.slug + '/') %>">&larr; Back to <%= category.name %></a>
+    <% } else { %>
+    <a class="back-link" href="<%- url_for('/') %>">&larr; Home</a>
+    <% } %>
+    <h1 class="page-h1"><%= page.title %></h1>
+    <time class="post-date post-meta" datetime="<%= date_xml(page.date) %>">
+        <%= date(page.date) %><% if (!page.published) { %> &middot; Draft<% } %>
+    </time>
+    <div class="post-content">
+        <%- page.content %>
+    </div>
+</article>

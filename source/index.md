@@ -16,12 +16,12 @@ layout: index
 </p>
 
 <p class="home-paragraph">
-    My research interest spans data engineering, data mining, time-series forecasting, geospatial data processing. 
+    My research interest spans data engineering, data mining, time-series forecasting, LLM optimization, and GIS. 
 </p>
 
 <div class="home-tags">
-    <a class="home-tag" href="#">✍🏻 Blog</a>
-    <a class="home-tag" href="#">🍳 Recipes</a>
+    <a class="home-tag" href="/blog">✍🏻 Blog</a>
+    <a class="home-tag" href="/recipes">🍳 Recipes</a>
 </div>
 
 <hr id="home-hr">

@@ -1,6 +1,5 @@
 ---
 title: Recipes
-layout: page
+layout: blog
+category: recipes
 ---
-
-

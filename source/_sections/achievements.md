@@ -44,7 +44,7 @@
         <td>
           <b>{{ item.title }}</b><br>
           {{ item.authors }}<br>
-          <a href="{{ item.doi }}"><b>Paper</b></a>
+          <a href="{{ item.doi }}"><b>DOI</b></a>
         </td>
       </tr>
       {%- endfor %}
