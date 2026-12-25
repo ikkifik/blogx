@@ -4,7 +4,7 @@
 
 title: Post template                # shown as the heading and in the list
 date: 2026-11-22 12:00:00           # sorts the list (newest first); always set it
-categories: blog                    # blog -> /blog/<file-name>/, recipes -> /recipes/<file-name>/
+categories: blog                    # blog -> /blog/<file-name>/, recipes -> /recipes/<file-name>/, projects -> /projects/<file-name>/ (see README for project fields)
 tags: [example]                     # optional topics; they don't change the URL
 published: false                    # false = draft (hidden), true = live on the site
 ---

@@ -9,6 +9,16 @@
     <time class="post-date post-meta" datetime="<%= date_xml(page.date) %>">
         <%= date(page.date) %><% if (!page.published) { %> &middot; Draft<% } %>
     </time>
+    <% if (page.repo || page.demo) { %>
+    <p class="post-links">
+        <% if (page.repo) { %>
+        <a href="<%= page.repo %>" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i> Source code &amp; README</a>
+        <% } %>
+        <% if (page.demo) { %>
+        <a href="<%= page.demo %>" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live demo</a>
+        <% } %>
+    </p>
+    <% } %>
     <div class="post-content">
         <%- page.content %>
     </div>

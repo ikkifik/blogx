@@ -22,6 +22,7 @@ layout: index
 <div class="home-tags">
     <a class="home-tag" href="/blog">✍🏻 Blog</a>
     <a class="home-tag" href="/recipes">🍳 Recipes</a>
+    <a class="home-tag" href="/projects">🔬 Projects</a>
 </div>
 
 <hr id="home-hr">

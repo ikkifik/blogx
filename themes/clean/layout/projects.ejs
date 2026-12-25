@@ -1,18 +1,71 @@
 <h1 class="page-h1"><%- titlecase(page.title) %></h1>
 
-<div class="cards">
-    <% for (let item of site.data.projects.projects) {%>
-    <div class="card">
-        <div class="card-details">
-            <img src="<%- url_for('/images/image.png') %>" alt="" class="card-image">
-            <span class="text-title"><%= item.title %></span>
-            <span class="text-body"><%= item.description %></span>
-            <span class="text-body">
-                <a href="<%= item.source %>" target="_blank" rel="noopener noreferrer">
-                    <i class="fa-brands fa-github" style="color: black;font-size: 20px;"></i>
-                </a>
-            </span>
+<div class="projects-intro"><%- page.content %></div>
+
+<%
+// One card per post whose `categories:` matches this page's `category:`
+// (source/projects/index.md). Each project is its own file in
+// source/_posts/, so taking one down is `published: false` in that file.
+// Fields read from a project's front matter, all optional except title:
+//   summary  card text; without it, the start of the post body is used
+//   repo     code link (GitHub); the README there holds the technical details
+//   demo     live site or download link
+//   kind     small label above the title (GitHub, Article, Learning note, ...)
+//   cover    card image, e.g. /images/projects/x.png
+//   tags     chips at the bottom of the card
+const category = page.category || 'projects';
+const projects = site.posts
+    .filter(p => p.categories.map(c => c.name).includes(category))
+    .sort('date', -1);
+%>
+<% if (projects.length) { %>
+<div class="project-grid">
+    <% projects.each(project => {
+        const body = strip_html(project.content || '').trim();
+        const hasStory = body.length > 0;
+        const summary = project.summary || truncate(body, { length: 160, separator: ' ' });
+    %>
+    <article class="project-card">
+        <% if (project.cover) { %>
+        <img class="project-cover" src="<%- url_for(project.cover) %>" alt="" loading="lazy">
+        <% } %>
+        <div class="project-body">
+            <% if (project.kind || !project.published) { %>
+            <div class="project-kind">
+                <%= project.kind || '' %>
+                <% if (!project.published) { %><span class="post-draft">Draft</span><% } %>
+            </div>
+            <% } %>
+            <h2 class="project-title">
+                <% if (hasStory) { %>
+                <a class="project-link" href="<%- url_for(project.path) %>"><%= project.title %></a>
+                <% } else { %>
+                <%= project.title %>
+                <% } %>
+            </h2>
+            <% if (summary) { %><p class="project-summary"><%= summary %></p><% } %>
+            <% if (project.tags && project.tags.length) { %>
+            <ul class="project-tags">
+                <% project.tags.each(tag => { %><li><%= tag.name %></li><% }) %>
+            </ul>
+            <% } %>
         </div>
-    </div>
-    <% } %>
+        <div class="project-actions">
+            <% if (hasStory) { %><span class="project-more">Read the story &rarr;</span><% } %>
+            <% if (project.demo) { %>
+            <a class="project-action" href="<%= project.demo %>" target="_blank" rel="noopener noreferrer" title="Live demo">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i><span class="sr-only">Live demo</span>
+            </a>
+            <% } %>
+            <% if (project.repo) { %>
+            <a class="project-action" href="<%= project.repo %>" target="_blank" rel="noopener noreferrer" title="Source code">
+                <i class="fa-brands fa-github"></i><span class="sr-only">Source code</span>
+            </a>
+            <% } %>
+        </div>
+    </article>
+    <% }) %>
 </div>
+<% } else { %>
+<p class="post-empty">Nothing here yet.</p>
+<% } %>
